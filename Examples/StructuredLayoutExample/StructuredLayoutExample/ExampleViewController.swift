@@ -3,9 +3,9 @@ import UIKit
 
 final class ExampleViewController: UIViewController {
     private let introLabel = UILabel()
-    private let layoutSelector = UISegmentedControl(items: ["Structured", "Native"])
+    private let layoutSelector = UISegmentedControl(items: ["Structured", "SnapKit"])
     private let structuredCard = StructuredProfileCardView()
-    private let nativeCard = NativeProfileCardView()
+    private let snapKitCard = SnapKitProfileCardView()
     private let implementationLabel = UILabel()
     private let treeButton = UIButton(type: .system)
 
@@ -25,7 +25,7 @@ final class ExampleViewController: UIViewController {
 
         layoutSelector.selectedSegmentIndex = 0
         layoutSelector.addTarget(self, action: #selector(changeImplementation), for: .valueChanged)
-        nativeCard.isHidden = true
+        snapKitCard.isHidden = true
 
         implementationLabel.text = "Row and Column compile to Auto Layout constraints. They create UILayoutGuide boundaries, never container UIViews."
         implementationLabel.font = .preferredFont(forTextStyle: .footnote)
@@ -47,7 +47,7 @@ final class ExampleViewController: UIViewController {
 
                 ZStack(alignment: .fill) {
                     structuredCard
-                    nativeCard
+                    snapKitCard
                 }
                 .height(256)
 
@@ -72,8 +72,8 @@ final class ExampleViewController: UIViewController {
     }
 
     @objc private func changeImplementation() {
-        let showNative = layoutSelector.selectedSegmentIndex == 1
-        structuredCard.isHidden = showNative
-        nativeCard.isHidden = !showNative
+        let showSnapKit = layoutSelector.selectedSegmentIndex == 1
+        structuredCard.isHidden = showSnapKit
+        snapKitCard.isHidden = !showSnapKit
     }
 }

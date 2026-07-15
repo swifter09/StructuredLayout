@@ -8,6 +8,9 @@ options:
 packages:
   StructuredLayout:
     path: ../..
+  SnapKit:
+    url: https://github.com/SnapKit/SnapKit.git
+    from: 6.0.0
 
 targets:
   StructuredLayoutExample:
@@ -27,6 +30,8 @@ targets:
     dependencies:
       - package: StructuredLayout
         product: StructuredLayout
+      - package: SnapKit
+        product: SnapKit
 
 schemes:
   StructuredLayoutExample:

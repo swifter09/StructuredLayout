@@ -26,7 +26,7 @@ xcodegen generate
 - `padding` / `size` / `expand`
 - `LayoutHandle.debugDescription`
 - Row/Column 不增加额外 UIView
-- 同一个复杂 Profile Card 的 StructuredLayout / Native Auto Layout 实现切换
-- 公平的布局代码行数对比：29 行 vs 45 行，减少 35.6%
+- 同一个复杂 Profile Card 的 StructuredLayout / SnapKit 实现切换
+- 公平的布局代码行数对比：29 行 vs 48 行，减少 39.6%
 
 完整对比源码位于 `StructuredLayoutExample/Comparison`。公共的视图和样式配置只维护一份，两种实现的差异仅限布局代码。

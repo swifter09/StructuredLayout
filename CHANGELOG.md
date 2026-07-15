@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2
+
+- Replaced the code-size comparison with a real SnapKit 6.0.0 implementation.
+- Added complete SnapKit-only and StructuredLayout code samples to the main README.
+- Updated the Example screenshot and measured 48 versus 29 layout lines, a 39.6% reduction.
+
 ## 0.1.1
 
 - Added the runnable Example App screenshot to the main README.

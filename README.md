@@ -89,18 +89,73 @@ Examples/StructuredLayoutExample/StructuredLayoutExample.xcodeproj
 
 它通过本地 Swift Package 引用当前源码，覆盖 Safe Area、嵌套 `Row` / `Column`、`ZStack`、`Spacer`、`equalSize`、`expand` 和布局树诊断。直接用 Xcode 打开并运行即可，不需要安装 XcodeGen；只有修改 `project.yml` 后才需要重新生成工程。
 
-![StructuredLayout Example showing switchable Structured and Native implementations](Docs/Images/example-comparison.png)
+![StructuredLayout Example showing switchable StructuredLayout and SnapKit implementations](Docs/Images/example-comparison.png)
 
 ## Code Size Comparison
 
-Example 中包含同一个复杂 Profile Card 的两份可编译实现。两者使用完全相同的 10 个业务 UIView，最终都生成原生 Auto Layout 约束，也都没有为了布局增加容器 UIView：
+Example 中包含同一个复杂 Profile Card 的两份可编译实现：一份只使用 SnapKit，一份使用 StructuredLayout。两者使用完全相同的 10 个业务 UIView，也都没有为了布局增加容器 UIView：
 
 | Implementation | Layout LOC | Manual `addSubview` | Reduction |
 | --- | ---: | --- | ---: |
-| [Native Auto Layout](Examples/StructuredLayoutExample/StructuredLayoutExample/Comparison/NativeProfileCardView.swift) | 45 | Required | Baseline |
-| [StructuredLayout](Examples/StructuredLayoutExample/StructuredLayoutExample/Comparison/StructuredProfileCardView.swift) | 29 | Not required | **35.6%** |
+| [SnapKit only](Examples/StructuredLayoutExample/StructuredLayoutExample/Comparison/SnapKitProfileCardView.swift) | 48 | Required | Baseline |
+| [StructuredLayout](Examples/StructuredLayoutExample/StructuredLayoutExample/Comparison/StructuredProfileCardView.swift) | 29 | Not required | **39.6% fewer lines** |
 
-StructuredLayout 版本的结构直接对应界面：
+### SnapKit Only — 48 Lines
+
+```swift
+elements.allViews.forEach(addSubview)
+
+elements.nameLabel.setContentHuggingPriority(.defaultLow, for: .horizontal)
+elements.detailLabel.setContentHuggingPriority(.defaultLow, for: .horizontal)
+
+elements.bannerView.snp.makeConstraints { make in
+    make.top.leading.trailing.equalToSuperview()
+    make.height.equalTo(84)
+}
+elements.bannerTitle.snp.makeConstraints { make in
+    make.edges.equalTo(elements.bannerView)
+}
+elements.avatarView.snp.makeConstraints { make in
+    make.top.equalTo(elements.bannerView.snp.bottom).offset(12)
+    make.leading.equalToSuperview().offset(16)
+    make.size.equalTo(64)
+}
+elements.nameLabel.snp.makeConstraints { make in
+    make.top.equalTo(elements.avatarView).offset(6)
+    make.leading.equalTo(elements.avatarView.snp.trailing).offset(12)
+    make.trailing.equalTo(elements.followButton.snp.leading).offset(-12)
+}
+elements.detailLabel.snp.makeConstraints { make in
+    make.top.equalTo(elements.nameLabel.snp.bottom).offset(4)
+    make.leading.trailing.equalTo(elements.nameLabel)
+    make.bottom.lessThanOrEqualTo(elements.avatarView)
+}
+elements.followButton.snp.makeConstraints { make in
+    make.centerY.equalTo(elements.avatarView)
+    make.trailing.equalToSuperview().offset(-16)
+}
+elements.divider.snp.makeConstraints { make in
+    make.top.equalTo(elements.avatarView.snp.bottom).offset(12)
+    make.leading.trailing.equalToSuperview().inset(16)
+    make.height.equalTo(1)
+}
+elements.postsLabel.snp.makeConstraints { make in
+    make.top.equalTo(elements.divider.snp.bottom).offset(12)
+    make.leading.equalToSuperview().offset(16)
+    make.bottom.equalToSuperview().offset(-16)
+}
+elements.followersLabel.snp.makeConstraints { make in
+    make.top.bottom.width.equalTo(elements.postsLabel)
+    make.leading.equalTo(elements.postsLabel.snp.trailing).offset(8)
+}
+elements.followingLabel.snp.makeConstraints { make in
+    make.top.bottom.width.equalTo(elements.postsLabel)
+    make.leading.equalTo(elements.followersLabel.snp.trailing).offset(8)
+    make.trailing.equalToSuperview().offset(-16)
+}
+```
+
+### StructuredLayout — 29 Lines
 
 ```swift
 handle = sl.layout {
@@ -137,9 +192,9 @@ handle = sl.layout {
 }
 ```
 
-行数统计范围由两份源码中的 `comparison-layout-start/end` 标记定义，只计算非空、非注释的布局代码。公共的视图创建、文本、字体和颜色配置位于 [`ProfileCardElements.swift`](Examples/StructuredLayoutExample/StructuredLayoutExample/Comparison/ProfileCardElements.swift)，不计入任何一方。Example App 顶部的 segmented control 可以在两种实现间实时切换。
+行数统计范围由两份源码中的 `comparison-layout-start/end` 标记定义，只计算非空、非注释的布局代码。公共的视图创建、文本、字体和颜色配置位于 [`ProfileCardElements.swift`](Examples/StructuredLayoutExample/StructuredLayoutExample/Comparison/ProfileCardElements.swift)，不计入任何一方。Example App 顶部的 segmented control 可以在 StructuredLayout 和 SnapKit 两种实现间实时切换。
 
-## Benchmark
+## Performance Benchmark
 
 `StructuredLayoutBenchmarks` 是独立的 XCTest 性能测试 Target，对比：
 
