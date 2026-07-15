@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3
+
+- Added SnapKit 6.0.0 to the performance comparison through an isolated Benchmark package.
+- Published fresh Native, SnapKit, and StructuredLayout XCTest measurements.
+- Documented where the API resembles SwiftUI and where its UIKit runtime semantics differ.
+
 ## 0.1.2
 
 - Replaced the code-size comparison with a real SnapKit 6.0.0 implementation.

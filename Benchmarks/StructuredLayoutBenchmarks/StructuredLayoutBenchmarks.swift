@@ -1,9 +1,10 @@
+import SnapKit
+import StructuredLayout
 import XCTest
 import UIKit
-@testable import StructuredLayout
 
 /// Measures layout construction + constraint activation + one layout pass.
-/// Both paths create the same number of business UIViews and use Auto Layout.
+/// All paths create the same number of business UIViews and use Auto Layout.
 @MainActor
 final class StructuredLayoutBenchmarks: XCTestCase {
     private let cardsPerMeasurement = 100
@@ -24,6 +25,17 @@ final class StructuredLayoutBenchmarks: XCTestCase {
             autoreleasepool {
                 let cards = (0..<cardsPerMeasurement).map { _ in
                     makeNativeCard()
+                }
+                withExtendedLifetime(cards) {}
+            }
+        }
+    }
+
+    func testSnapKitInstallation() {
+        measure(metrics: [XCTClockMetric(), XCTCPUMetric(), XCTMemoryMetric()]) {
+            autoreleasepool {
+                let cards = (0..<cardsPerMeasurement).map { _ in
+                    makeSnapKitCard()
                 }
                 withExtendedLifetime(cards) {}
             }
@@ -117,6 +129,65 @@ final class StructuredLayoutBenchmarks: XCTestCase {
             views.metricC.heightAnchor.constraint(equalTo: views.metricA.heightAnchor),
             views.metricC.bottomAnchor.constraint(equalTo: container.bottomAnchor, constant: -12)
         ])
+
+        container.layoutIfNeeded()
+        return container
+    }
+
+    private func makeSnapKitCard() -> UIView {
+        let container = benchmarkContainer()
+        let views = BenchmarkViews()
+
+        views.all.forEach(container.addSubview)
+
+        views.title.setContentHuggingPriority(UILayoutPriority(1), for: .horizontal)
+        views.subtitle.setContentHuggingPriority(UILayoutPriority(1), for: .horizontal)
+
+        views.icon.snp.makeConstraints { make in
+            make.top.leading.equalToSuperview().offset(12)
+            make.size.equalTo(40)
+        }
+
+        views.title.snp.makeConstraints { make in
+            make.top.equalTo(views.icon)
+            make.leading.equalTo(views.icon.snp.trailing).offset(12)
+            make.trailing.equalTo(views.action.snp.leading).offset(-12)
+        }
+
+        views.subtitle.snp.makeConstraints { make in
+            make.top.equalTo(views.title.snp.bottom).offset(4)
+            make.leading.trailing.equalTo(views.title)
+            make.bottom.lessThanOrEqualTo(views.icon)
+        }
+
+        views.action.snp.makeConstraints { make in
+            make.centerY.equalTo(views.icon)
+            make.trailing.equalToSuperview().offset(-12)
+            make.size.equalTo(CGSize(width: 60, height: 32))
+        }
+
+        views.divider.snp.makeConstraints { make in
+            make.top.equalTo(views.icon.snp.bottom).offset(8)
+            make.leading.trailing.equalToSuperview().inset(12)
+            make.height.equalTo(1)
+        }
+
+        views.metricA.snp.makeConstraints { make in
+            make.top.equalTo(views.divider.snp.bottom).offset(8)
+            make.leading.equalToSuperview().offset(12)
+            make.height.equalTo(32)
+        }
+
+        views.metricB.snp.makeConstraints { make in
+            make.top.width.height.equalTo(views.metricA)
+            make.leading.equalTo(views.metricA.snp.trailing).offset(8)
+        }
+
+        views.metricC.snp.makeConstraints { make in
+            make.top.width.height.equalTo(views.metricA)
+            make.leading.equalTo(views.metricB.snp.trailing).offset(8)
+            make.trailing.bottom.equalToSuperview().offset(-12)
+        }
 
         container.layoutIfNeeded()
         return container

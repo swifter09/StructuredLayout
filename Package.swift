@@ -20,11 +20,6 @@ let package = Package(
         .testTarget(
             name: "StructuredLayoutTests",
             dependencies: ["StructuredLayout"]
-        ),
-        .testTarget(
-            name: "StructuredLayoutBenchmarks",
-            dependencies: ["StructuredLayout"],
-            path: "Benchmarks/StructuredLayoutBenchmarks"
         )
     ]
 )

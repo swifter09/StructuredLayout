@@ -4,40 +4,42 @@
 
 ## Scope
 
-两条路径都会创建相同的 8 个业务 UIView，并完成：
+三条路径都会创建相同的 8 个业务 UIView，并完成：
 
 1. 创建 100 张代表性卡片。
 2. 安装布局约束。
 3. 调用一次 `layoutIfNeeded()`。
 
-StructuredLayout 路径还包含 DSL 节点构建和嵌套 `UILayoutGuide` 的成本。这正是本 Benchmark 希望持续观察的抽象开销。
+三条路径分别使用 Native Auto Layout、SnapKit 6.0.0 和 StructuredLayout。StructuredLayout 路径还包含 DSL 节点构建和嵌套 `UILayoutGuide` 的成本，这正是本 Benchmark 希望持续观察的抽象开销。
 
-这里没有对比 SnapKit。Native Auto Layout 是更稳定的下界基线，也能避免 Benchmark 为了运行而给 Package 增加 SnapKit 依赖。
+Benchmark 是独立 Swift Package。SnapKit 只存在于本目录的开发测试依赖中，不会成为 StructuredLayout 核心 Package 的传递依赖。
 
 ## Run
 
-在仓库根目录执行，并将 Simulator 名称替换成本机已有设备：
+在 Benchmark 目录执行，并将 Simulator 名称替换成本机已有设备：
 
 ```bash
+cd Benchmarks
 xcodebuild \
-  -scheme StructuredLayout \
+  -scheme StructuredLayoutBenchmarks-Package \
   -destination 'platform=iOS Simulator,name=iPhone 17' \
   test \
   -only-testing:StructuredLayoutBenchmarks
 ```
 
-在 Xcode 中也可以打开 `Package.swift`，选择 `StructuredLayout` Scheme，然后只运行 `StructuredLayoutBenchmarks`。
+在 Xcode 中也可以打开 `Benchmarks/Package.swift`，选择 `StructuredLayoutBenchmarks-Package` Scheme 运行。
 
 ## Local Snapshot
 
-2026-07-14 的一次 Debug / iPhone 17 Simulator / iOS 26.5 测量：
+2026-07-15 的一次 Debug / iPhone 17 Simulator / iOS 26.5 测量：
 
 | Path | 100 cards | Per card | Physical memory delta |
 | --- | ---: | ---: | ---: |
-| Native Auto Layout | 38.4 ms | 0.384 ms | 495 KB |
-| StructuredLayout | 55.8 ms | 0.558 ms | 498 KB |
+| Native Auto Layout | 39.5 ms | 0.395 ms | 495 KB |
+| SnapKit 6.0.0 | 48.7 ms | 0.487 ms | 485 KB |
+| StructuredLayout | 56.4 ms | 0.564 ms | 482 KB |
 
-这次快照中，StructuredLayout 的安装与首次布局约增加 17.4 ms / 100 张卡片，即约 0.174 ms / 张。内存差异处于本次测量噪声范围内。
+这次快照中，StructuredLayout 相比 SnapKit 的安装与首次布局约增加 7.6 ms / 100 张卡片，即约 0.076 ms / 张；相比 Native Auto Layout 约增加 0.169 ms / 张。内存差异处于本次测量噪声范围内。
 
 这些数字不是跨设备承诺。Simulator、Debug 编译、系统负载和 Xcode 版本都会影响结果；提交性能结论前，应增加 Release 真机测试并重复采样。
 

@@ -79,6 +79,21 @@ final class ProfileView: UIView {
 
 这里不需要手动调用 `addSubview`。`Row` 和 `Column` 只是布局描述，不会出现在 `subviews` 中；嵌套布局使用轻量的 `UILayoutGuide` 表达逻辑边界。
 
+## SwiftUI-like, UIKit-native
+
+StructuredLayout 的表层 API 有意保持 SwiftUI 式的结构化表达：
+
+| StructuredLayout | SwiftUI concept |
+| --- | --- |
+| `Row` | `HStack` |
+| `Column` | `VStack` |
+| `ZStack` | `ZStack` |
+| `Spacer` | `Spacer` |
+| `.padding()` / `.size()` / `.expand()` | View modifiers |
+| Result Builder 中的 `if` / `for` | `ViewBuilder` 中的条件和集合 |
+
+但它不是 SwiftUI 的运行时：StructuredLayout 操作已有的 `UIView`，一次性生成 Auto Layout 约束；它没有值类型 `View`、状态驱动重绘、布局树 Diff、Environment 或 View Identity。准确定位是 **SwiftUI-like structural layout DSL for UIKit**，用于渐进式改善 UIKit/SnapKit 工程，而不是在 UIKit 上重造 SwiftUI。
+
 ## Example App
 
 仓库包含一个可直接运行的 UIKit App：
@@ -199,29 +214,32 @@ handle = sl.layout {
 `StructuredLayoutBenchmarks` 是独立的 XCTest 性能测试 Target，对比：
 
 - StructuredLayout：构建 DSL、安装约束并执行一次布局。
+- SnapKit：构建 SnapKit DSL、安装等价约束并执行一次布局。
 - Native Auto Layout：为相同的 8 个业务 UIView 手写等价约束并执行一次布局。
 
 每次测量创建 100 张代表性卡片，采集耗时、CPU 和内存指标：
 
 ### Latest Result
 
-Debug / iPhone 17 Simulator / iOS 26.5 的一次实测结果：
+2026-07-15，Debug / iPhone 17 Simulator / iOS 26.5 的一次实测结果：
 
 | Implementation | 100 cards | Per card | Physical memory delta |
 | --- | ---: | ---: | ---: |
-| Native Auto Layout | 38.4 ms | 0.384 ms | 495 KB |
-| StructuredLayout | 55.8 ms | 0.558 ms | 498 KB |
+| Native Auto Layout | 39.5 ms | 0.395 ms | 495 KB |
+| SnapKit 6.0.0 | 48.7 ms | 0.487 ms | 485 KB |
+| StructuredLayout | 56.4 ms | 0.564 ms | 482 KB |
 
-StructuredLayout 在这次测试中的布局安装增量为约 **0.174 ms / 卡片**。内存差异处于本次测量噪声范围内。
+StructuredLayout 相比 SnapKit 的布局安装增量约为 **0.076 ms / 卡片**；相比 Native Auto Layout 约为 **0.169 ms / 卡片**。内存差异处于本次测量噪声范围内。
 
-![XCTest benchmark output showing Native Auto Layout and StructuredLayout measurements](Docs/Images/benchmark-results.png)
+![XCTest benchmark output showing Native Auto Layout, SnapKit and StructuredLayout measurements](Docs/Images/benchmark-results.png)
 
 <details>
 <summary>Run the benchmark locally</summary>
 
 ```bash
+cd Benchmarks
 xcodebuild \
-  -scheme StructuredLayout \
+  -scheme StructuredLayoutBenchmarks-Package \
   -destination 'platform=iOS Simulator,name=iPhone 17' \
   test \
   -only-testing:StructuredLayoutBenchmarks
@@ -231,7 +249,7 @@ xcodebuild \
 
 </details>
 
-基准源码、完整结果和解释见 [`Benchmarks/README.md`](Benchmarks/README.md)。
+Benchmark 使用独立的 [`Benchmarks/Package.swift`](Benchmarks/Package.swift) 引入 SnapKit；核心 StructuredLayout Package 仍然不包含任何第三方依赖。基准源码、完整结果和解释见 [`Benchmarks/README.md`](Benchmarks/README.md)。
 
 Benchmark 的目标是持续观察抽象成本和性能回归，而不是证明 DSL 比原生 Auto Layout 更快。真实结论应以目标 App、Release 配置和真机数据为准。
 
