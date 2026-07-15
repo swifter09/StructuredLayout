@@ -89,6 +89,8 @@ Examples/StructuredLayoutExample/StructuredLayoutExample.xcodeproj
 
 它通过本地 Swift Package 引用当前源码，覆盖 Safe Area、嵌套 `Row` / `Column`、`ZStack`、`Spacer`、`equalSize`、`expand` 和布局树诊断。直接用 Xcode 打开并运行即可，不需要安装 XcodeGen；只有修改 `project.yml` 后才需要重新生成工程。
 
+![StructuredLayout Example showing switchable Structured and Native implementations](Docs/Images/example-comparison.png)
+
 ## Code Size Comparison
 
 Example 中包含同一个复杂 Profile Card 的两份可编译实现。两者使用完全相同的 10 个业务 UIView，最终都生成原生 Auto Layout 约束，也都没有为了布局增加容器 UIView：
@@ -146,6 +148,22 @@ handle = sl.layout {
 
 每次测量创建 100 张代表性卡片，采集耗时、CPU 和内存指标：
 
+### Latest Result
+
+Debug / iPhone 17 Simulator / iOS 26.5 的一次实测结果：
+
+| Implementation | 100 cards | Per card | Physical memory delta |
+| --- | ---: | ---: | ---: |
+| Native Auto Layout | 38.4 ms | 0.384 ms | 495 KB |
+| StructuredLayout | 55.8 ms | 0.558 ms | 498 KB |
+
+StructuredLayout 在这次测试中的布局安装增量为约 **0.174 ms / 卡片**。内存差异处于本次测量噪声范围内。
+
+![XCTest benchmark output showing Native Auto Layout and StructuredLayout measurements](Docs/Images/benchmark-results.png)
+
+<details>
+<summary>Run the benchmark locally</summary>
+
 ```bash
 xcodebuild \
   -scheme StructuredLayout \
@@ -154,7 +172,11 @@ xcodebuild \
   -only-testing:StructuredLayoutBenchmarks
 ```
 
-请把设备名称替换成你本机已有的 Simulator。基准源码、当前结果和解释见 [`Benchmarks/README.md`](Benchmarks/README.md)。
+请把设备名称替换成你本机已有的 Simulator。
+
+</details>
+
+基准源码、完整结果和解释见 [`Benchmarks/README.md`](Benchmarks/README.md)。
 
 Benchmark 的目标是持续观察抽象成本和性能回归，而不是证明 DSL 比原生 Auto Layout 更快。真实结论应以目标 App、Release 配置和真机数据为准。
 

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="940" viewBox="0 0 1600 940">
+  <rect width="1600" height="940" rx="28" fill="#0d1117"/>
+  <rect x="1" y="1" width="1598" height="938" rx="27" fill="none" stroke="#30363d" stroke-width="2"/>
+  <circle cx="50" cy="48" r="11" fill="#ff5f57"/>
+  <circle cx="86" cy="48" r="11" fill="#febc2e"/>
+  <circle cx="122" cy="48" r="11" fill="#28c840"/>
+  <text x="800" y="57" text-anchor="middle" fill="#8b949e" font-family="SFMono-Regular, Menlo, monospace" font-size="25">StructuredLayoutBenchmarks — XCTest Output</text>
+
+  <g font-family="SFMono-Regular, Menlo, monospace" font-size="25" fill="#c9d1d9">
+    <text x="45" y="115" fill="#58a6ff">$ xcodebuild test -only-testing:StructuredLayoutBenchmarks</text>
+    <text x="45" y="165">Test Suite 'StructuredLayoutBenchmarks' started.</text>
+
+    <text x="45" y="225" fill="#d2a8ff">testNativeAutoLayoutInstallation</text>
+    <text x="75" y="270">Clock Monotonic Time average:</text>
+    <text x="750" y="270" fill="#3fb950" font-weight="bold">0.038 s / 100 cards</text>
+    <text x="75" y="315">CPU Time average:</text>
+    <text x="750" y="315" fill="#c9d1d9">0.039 s</text>
+    <text x="75" y="360">Physical Memory average:</text>
+    <text x="750" y="360" fill="#c9d1d9">494.797 kB</text>
+    <text x="75" y="405">Relative standard deviation:</text>
+    <text x="750" y="405" fill="#c9d1d9">2.034%</text>
+
+    <text x="45" y="475" fill="#d2a8ff">testStructuredLayoutInstallation</text>
+    <text x="75" y="520">Clock Monotonic Time average:</text>
+    <text x="750" y="520" fill="#f2cc60" font-weight="bold">0.056 s / 100 cards</text>
+    <text x="75" y="565">CPU Time average:</text>
+    <text x="750" y="565" fill="#c9d1d9">0.056 s</text>
+    <text x="75" y="610">Physical Memory average:</text>
+    <text x="750" y="610" fill="#c9d1d9">498.078 kB</text>
+    <text x="75" y="655">Relative standard deviation:</text>
+    <text x="750" y="655" fill="#c9d1d9">0.388%</text>
+
+    <text x="45" y="725" fill="#8b949e">Device: iPhone 17 Simulator · iOS 26.5 · Debug · 2026-07-14</text>
+    <text x="45" y="785">Executed 2 tests, with 0 failures in 0.654 seconds</text>
+    <text x="45" y="845" fill="#3fb950" font-weight="bold">** TEST SUCCEEDED **</text>
+    <text x="45" y="900" fill="#8b949e">StructuredLayout overhead: +0.174 ms per representative card</text>
+  </g>
+</svg>

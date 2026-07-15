@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Added the runnable Example App screenshot to the main README.
+- Added benchmark measurements and an XCTest result image to the main README.
+
 ## 0.1.0
 
 - Added the first Swift Package MVP.
