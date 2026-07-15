@@ -285,6 +285,40 @@ public func Column(
     )
 }
 
+/// SwiftUI-style alias for `Row`.
+@MainActor
+public func HStack(
+    spacing: CGFloat = 0,
+    alignment: VerticalAlignment = .fill,
+    distribution: MainAxisDistribution = .natural,
+    @LayoutBuilder content: () -> [LayoutItem]
+) -> LayoutItem {
+    Row(
+        spacing: spacing,
+        alignment: alignment,
+        distribution: distribution
+    ) {
+        content()
+    }
+}
+
+/// SwiftUI-style alias for `Column`.
+@MainActor
+public func VStack(
+    spacing: CGFloat = 0,
+    alignment: HorizontalAlignment = .fill,
+    distribution: MainAxisDistribution = .natural,
+    @LayoutBuilder content: () -> [LayoutItem]
+) -> LayoutItem {
+    Column(
+        spacing: spacing,
+        alignment: alignment,
+        distribution: distribution
+    ) {
+        content()
+    }
+}
+
 @MainActor
 public func ZStack(
     alignment: ZAlignment = .fill,

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.4
+
+- Added `HStack` as a SwiftUI-style alias for `Row`.
+- Added `VStack` as a SwiftUI-style alias for `Column`.
+- Added alias behavior tests and usage documentation.
+
 ## 0.1.3
 
 - Added SnapKit 6.0.0 to the performance comparison through an isolated Benchmark package.

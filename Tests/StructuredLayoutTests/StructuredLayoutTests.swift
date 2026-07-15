@@ -61,6 +61,25 @@ final class StructuredLayoutTests: XCTestCase {
         XCTAssertFalse(handle.isActive, "uninstall is terminal for a LayoutHandle")
     }
 
+    func testHStackAndVStackAreRowAndColumnAliases() {
+        let container = UIView()
+        let leading = UILabel()
+        let trailing = UIButton(type: .system)
+
+        let handle = container.sl.layout {
+            VStack(spacing: 8) {
+                HStack(spacing: 12, alignment: .center) {
+                    leading
+                    trailing
+                }
+            }
+        }
+
+        XCTAssertEqual(container.subviews.count, 2)
+        XCTAssertTrue(handle.debugDescription.contains("Row(spacing: 12.0)"))
+        XCTAssertTrue(handle.debugDescription.contains("Column(spacing: 8.0)"))
+    }
+
     func testUninstallCanRemoveOnlyViewsAddedByLayout() {
         let container = UIView()
         let existingView = UIView()

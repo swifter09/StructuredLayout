@@ -85,14 +85,31 @@ StructuredLayout 的表层 API 有意保持 SwiftUI 式的结构化表达：
 
 | StructuredLayout | SwiftUI concept |
 | --- | --- |
-| `Row` | `HStack` |
-| `Column` | `VStack` |
+| `Row` / `HStack` | `HStack` |
+| `Column` / `VStack` | `VStack` |
 | `ZStack` | `ZStack` |
 | `Spacer` | `Spacer` |
 | `.padding()` / `.size()` / `.expand()` | View modifiers |
 | Result Builder 中的 `if` / `for` | `ViewBuilder` 中的条件和集合 |
 
 但它不是 SwiftUI 的运行时：StructuredLayout 操作已有的 `UIView`，一次性生成 Auto Layout 约束；它没有值类型 `View`、状态驱动重绘、布局树 Diff、Environment 或 View Identity。准确定位是 **SwiftUI-like structural layout DSL for UIKit**，用于渐进式改善 UIKit/SnapKit 工程，而不是在 UIKit 上重造 SwiftUI。
+
+`HStack` 和 `VStack` 分别是 `Row` 和 `Column` 的等价别名，共享同一套布局节点、约束生成和性能特征。团队可以继续使用更通用的 `Row/Column`，也可以选择更熟悉的 SwiftUI 命名：
+
+```swift
+view.sl.layout {
+    VStack(spacing: 12) {
+        titleLabel
+
+        HStack(spacing: 8, alignment: .center) {
+            avatarView.size(40)
+            detailLabel.expand()
+            actionButton
+        }
+    }
+    .padding(16)
+}
+```
 
 ## Example App
 
@@ -316,6 +333,8 @@ layoutHandle?.uninstall()
 
 - `Row`
 - `Column`
+- `HStack`（`Row` alias）
+- `VStack`（`Column` alias）
 - `ZStack`
 - `Spacer`
 - `padding`
