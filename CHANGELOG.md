@@ -1,0 +1,14 @@
+# Changelog
+
+## 0.1.0
+
+- Added the first Swift Package MVP.
+- Added `Row`, `Column`, `ZStack`, and `Spacer` layout nodes.
+- Added padding, dimension, aspect-ratio, expansion, alignment, and equal-size modifiers.
+- Added `UIView.sl.layout(pinTo:)` installation API.
+- Added `LayoutHandle` activation, deactivation, uninstall, and tree diagnostics.
+- Added Result Builder support for conditions and loops.
+- Added a runnable UIKit Example App backed by the local Swift Package.
+- Added a switchable complex-view comparison showing 35.6% fewer layout lines than Native Auto Layout.
+- Added XCTest performance benchmarks against equivalent Native Auto Layout.
+- Added iOS Simulator tests and strict Swift 6 compilation verification.

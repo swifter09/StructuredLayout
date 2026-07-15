@@ -1,0 +1,37 @@
+name: StructuredLayoutExample
+
+options:
+  bundleIdPrefix: com.structuredlayout
+  deploymentTarget:
+    iOS: "14.0"
+
+packages:
+  StructuredLayout:
+    path: ../..
+
+targets:
+  StructuredLayoutExample:
+    type: application
+    platform: iOS
+    sources:
+      - path: StructuredLayoutExample
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.structuredlayout.example
+        PRODUCT_NAME: StructuredLayoutExample
+        SWIFT_VERSION: "5.9"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGNING_ALLOWED: NO
+    dependencies:
+      - package: StructuredLayout
+        product: StructuredLayout
+
+schemes:
+  StructuredLayoutExample:
+    build:
+      targets:
+        StructuredLayoutExample: all
+    run:
+      config: Debug
