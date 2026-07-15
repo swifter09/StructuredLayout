@@ -8,11 +8,34 @@ final class ExampleViewController: UIViewController {
     private let snapKitCard = SnapKitProfileCardView()
     private let implementationLabel = UILabel()
     private let treeButton = UIButton(type: .system)
+    private var demoTimer: Timer?
 
     override func viewDidLoad() {
         super.viewDidLoad()
         configureAppearance()
         installLayout()
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+
+        guard ProcessInfo.processInfo.arguments.contains("--demo"), demoTimer == nil else {
+            return
+        }
+
+        demoTimer = Timer.scheduledTimer(
+            timeInterval: 2.5,
+            target: self,
+            selector: #selector(toggleDemoImplementation),
+            userInfo: nil,
+            repeats: true
+        )
+    }
+
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        demoTimer?.invalidate()
+        demoTimer = nil
     }
 
     private func configureAppearance() {
@@ -75,5 +98,10 @@ final class ExampleViewController: UIViewController {
         let showSnapKit = layoutSelector.selectedSegmentIndex == 1
         structuredCard.isHidden = showSnapKit
         snapKitCard.isHidden = !showSnapKit
+    }
+
+    @objc private func toggleDemoImplementation() {
+        layoutSelector.selectedSegmentIndex = layoutSelector.selectedSegmentIndex == 0 ? 1 : 0
+        changeImplementation()
     }
 }

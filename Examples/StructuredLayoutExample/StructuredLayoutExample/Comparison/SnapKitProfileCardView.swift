@@ -20,8 +20,8 @@ final class SnapKitProfileCardView: UIView {
         // comparison-layout-start
         elements.allViews.forEach(addSubview)
 
-        elements.nameLabel.setContentHuggingPriority(.defaultLow, for: .horizontal)
-        elements.detailLabel.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        elements.nameLabel.setContentHuggingPriority(.required, for: .vertical)
+        elements.detailLabel.setContentHuggingPriority(.required, for: .vertical)
 
         elements.bannerView.snp.makeConstraints { make in
             make.top.leading.trailing.equalToSuperview()
@@ -33,13 +33,13 @@ final class SnapKitProfileCardView: UIView {
         }
 
         elements.avatarView.snp.makeConstraints { make in
-            make.top.equalTo(elements.bannerView.snp.bottom).offset(12)
+            make.centerY.equalTo(elements.detailLabel).offset(-13)
             make.leading.equalToSuperview().offset(16)
             make.size.equalTo(64)
         }
 
         elements.nameLabel.snp.makeConstraints { make in
-            make.top.equalTo(elements.avatarView).offset(6)
+            make.top.equalTo(elements.bannerView.snp.bottom).offset(12)
             make.leading.equalTo(elements.avatarView.snp.trailing).offset(12)
             make.trailing.equalTo(elements.followButton.snp.leading).offset(-12)
         }
@@ -47,7 +47,7 @@ final class SnapKitProfileCardView: UIView {
         elements.detailLabel.snp.makeConstraints { make in
             make.top.equalTo(elements.nameLabel.snp.bottom).offset(4)
             make.leading.trailing.equalTo(elements.nameLabel)
-            make.bottom.lessThanOrEqualTo(elements.avatarView)
+            make.bottom.greaterThanOrEqualTo(elements.avatarView)
         }
 
         elements.followButton.snp.makeConstraints { make in
@@ -56,7 +56,7 @@ final class SnapKitProfileCardView: UIView {
         }
 
         elements.divider.snp.makeConstraints { make in
-            make.top.equalTo(elements.avatarView.snp.bottom).offset(12)
+            make.top.equalTo(elements.detailLabel.snp.bottom).offset(12)
             make.leading.trailing.equalToSuperview().inset(16)
             make.height.equalTo(1)
         }

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.5
+
+- Added English and Chinese READMEs with a focused positioning statement.
+- Added GitHub Actions CI and status badges.
+- Added a public roadmap covering Grid, responsive updates, animation, and cell reuse.
+- Added launch-ready visual assets and repository discovery metadata.
+
 ## 0.1.4
 
 - Added `HStack` as a SwiftUI-style alias for `Row`.
